@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>授权回调</title>
+<style>body{font-family:-apple-system,"PingFang SC",sans-serif;margin:40px auto;max-width:640px;padding:0 20px;color:#222}code{display:block;background:#f4f4f4;padding:16px;border-radius:8px;word-break:break-all;font-size:15px}button{margin-top:16px;padding:10px 22px;font-size:15px;border:0;border-radius:8px;background:#c0392b;color:#fff;cursor:pointer}.note{color:#777;font-size:13px;margin-top:20px}</style>
+</head>
+<body>
+<h2>授权回调</h2>
+<p id="label">正在读取授权码…</p>
+<code id="code">-</code>
+<button id="copy">复制授权码</button>
+<p class="note">本页面只在本机浏览器显示授权码，不向任何服务器发送数据。</p>
+<script>
+var p=new URLSearchParams(location.search);
+var code=p.get('auth_code')||p.get('code')||'';
+var state=p.get('state')||'';
+if(code){document.getElementById('label').textContent='授权码（auth_code）如下，请复制后尽快使用：';document.getElementById('code').textContent=code;}
+else{document.getElementById('label').textContent='未检测到授权码。完成平台授权后，浏览器会自动跳转到本页并显示授权码。';document.getElementById('code').textContent='（无）';}
+document.getElementById('copy').onclick=function(){if(code){navigator.clipboard.writeText(code);this.textContent='已复制';}};
+</script>
+</body>
+</html>
